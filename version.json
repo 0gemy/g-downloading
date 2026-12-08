@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "1.9.7",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.7.apk",
-  "sha256": "d462d32a432e6fa3cdb2dd02fc3dad4d26982dab23ddd6f46a17ff48a57206ce",
-  "apkSize": 11431660,
-  "notes": "الإصدار 1.9.7: شريط تقدم أسفل زر التحميل يعرض النسبة والحجم وحالة التنزيل (تحميل، جارٍ التحويل، تم)، وعند الانتهاء يظهر اسم الملف مع زر لفتحه أو الانتقال إلى ملفاتي. لا يُضاف نفس الرابط بنفس الجودة والصيغة مرتين: إذا كان في القائمة يظهر حالته، وإذا نُزّل من قبل يسألك: تحميل تاني، فتح الملف، إلغاء."
+  "versionCode": 20,
+  "versionName": "1.9.8",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.8.apk",
+  "sha256": "978c392dbe4f91f108b3873f6867d441085ce57c8cd0d1344c319e82da8fb800",
+  "apkSize": 11468580,
+  "notes": "الإصدار 1.9.8: شعار رأس الصفحة الرئيسية أصبح أيقونة التطبيق نفسها بدل العلامة المسطحة، بحجم مناسب بجانب اسم التطبيق. لا تغيير آخر في التطبيق."
 }
