@@ -14,7 +14,7 @@
 <meta property="og:title" content="G Downloading — تنزيل الفيديو والصوت">
 <meta property="og:description" content="تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.">
 <meta property="og:url" content="https://gdownloading.vercel.app/">
-<meta property="og:image" content="https://gdownloading.vercel.app/og.png">
+<meta property="og:image" content="https://gdownloading.vercel.app/og.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="G Downloading — تنزيل الفيديو والصوت">
 <meta name="twitter:description" content="تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.">
-<meta name="twitter:image" content="https://gdownloading.vercel.app/og.png">
+<meta name="twitter:image" content="https://gdownloading.vercel.app/og.png?v=2">
 <style>
   :root{
     --red:#E11D2E;
@@ -53,13 +53,14 @@
     border-radius:22px;
     padding:22px 20px 20px;
   }
-  .brand{display:flex;align-items:center;gap:9px;justify-content:center;direction:ltr}
+  .brand{display:flex;align-items:center;gap:12px;justify-content:flex-start;direction:ltr}
+  .brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
   .appicon{
-    width:32px;
-    height:32px;
-    border-radius:9px;
+    width:64px;
+    height:64px;
+    border-radius:16px;
     display:block;
-    flex:0 0 32px;
+    flex:0 0 64px;
   }
   .wordmark{
     direction:ltr;
@@ -69,10 +70,11 @@
     letter-spacing:-.2px;
   }
   .credit{
-    text-align:center;
+    direction:rtl;
+    text-align:right;
     color:var(--ink-soft);
     font-size:11.5px;
-    margin-top:4px;
+    margin-top:2px;
   }
   .tagline{
     text-align:center;
@@ -192,10 +194,12 @@
 <div class="wrap">
   <main class="card">
     <div class="brand">
-      <img class="appicon" src="icon-192.png" alt="أيقونة التطبيق" width="32" height="32">
-      <span class="wordmark">G Downloading</span>
+      <img class="appicon" src="icon-192.png" alt="أيقونة التطبيق" width="64" height="64">
+      <div class="brand-text">
+        <span class="wordmark">G Downloading</span>
+        <div class="credit">المطور: Gamal Mohamed</div>
+      </div>
     </div>
-    <div class="credit">المطور: Gamal Mohamed</div>
 
     <p class="tagline">تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.</p>
 
