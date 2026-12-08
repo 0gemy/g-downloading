@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G Downloading — تنزيل الفيديو والصوت</title>
+<meta name="description" content="تطبيق أندرويد عربي لتنزيل الفيديو والصوت وتحويل الملفات، يعمل بالكامل على جهازك.">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root{
+    --red:#E11D2E;
+    --red-dark:#B0121F;
+    --red-soft:#FDEDEF;
+    --ink:#111114;
+    --ink-soft:#6B7280;
+    --line:#ECEDF0;
+    --field:#F5F6F8;
+    --page:#F7F7F8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--page);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    padding:20px 16px 40px;
+  }
+  .wrap{max-width:460px;margin:0 auto}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px 20px 20px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;justify-content:center}
+  .wordmark{
+    direction:ltr;
+    unicode-bidi:isolate;
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:-.2px;
+  }
+  .credit{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:11.5px;
+    margin-top:4px;
+  }
+  .tagline{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13.5px;
+    margin:14px 4px 0;
+  }
+  .meta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  .pill{
+    background:var(--field);
+    color:var(--ink-soft);
+    border-radius:999px;
+    padding:5px 12px;
+    font-size:12px;
+    font-variant-numeric:tabular-nums;
+  }
+  .pill strong{color:var(--ink);font-weight:700}
+  .btn{
+    display:block;
+    width:100%;
+    margin-top:18px;
+    background:var(--red);
+    color:#fff;
+    border:0;
+    border-radius:15px;
+    padding:16px 18px;
+    font-size:16.5px;
+    font-weight:700;
+    font-family:inherit;
+    text-align:center;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--red-dark)}
+  .btn[aria-disabled="true"]{background:var(--field);color:var(--ink-soft);cursor:default;pointer-events:none}
+  .note{
+    margin:12px 2px 0;
+    color:var(--ink-soft);
+    font-size:11.5px;
+    text-align:center;
+  }
+  .note b{color:var(--ink);font-weight:600}
+  .features{
+    list-style:none;
+    margin:20px 0 0;
+    padding:16px 0 0;
+    border-top:1px solid var(--line);
+  }
+  .features li{
+    display:flex;
+    gap:9px;
+    align-items:flex-start;
+    font-size:13px;
+    color:var(--ink);
+    padding:5px 0;
+  }
+  .features svg{flex:0 0 16px;margin-top:5px}
+  footer{
+    margin:16px 4px 0;
+    text-align:center;
+  }
+  .contact{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .contact a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 13px;
+    color:var(--ink);
+    font-size:12.5px;
+    text-decoration:none;
+  }
+  .contact a:active{background:var(--red-soft)}
+  .contact svg{flex:0 0 15px}
+  .foot-note{
+    color:var(--ink-soft);
+    font-size:11px;
+    line-height:1.9;
+  }
+  .foot-note .dev{color:var(--ink);font-weight:600}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <path d="M21.9 8.6A9.2 9.2 0 1 0 24 15" fill="none" stroke="#E11D2E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M16.2 15h7.4" fill="none" stroke="#E11D2E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M13.2 11.4 19 15l-5.8 3.6z" fill="#E11D2E"/>
+      </svg>
+      <span class="wordmark">G Downloading</span>
+    </div>
+    <div class="credit">المطور: Gamal Mohamed</div>
+
+    <p class="tagline">تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.</p>
+
+    <div class="meta">
+      <span class="pill" id="version">جارٍ قراءة آخر إصدار…</span>
+      <span class="pill" id="size" hidden></span>
+    </div>
+
+    <a class="btn" id="download" href="#" aria-disabled="true">تحميل التطبيق</a>
+    <p class="note" id="note">
+      عند التثبيت، قد يطلب أندرويد السماح بالتثبيت من <b>مصدر غير معروف</b>. اسمح به مرة واحدة ثم أكمل.
+    </p>
+
+    <ul class="features">
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>تنزيل الفيديو بأي جودة متاحة، حتى 4K، مع اختيار الصيغة.</span>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>تحويل محلي إلى MP3 و MP4 وغيرها، بدون إنترنت.</span>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>بدون حسابات ولا إعلانات ولا اشتراكات.</span>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>الملفات تُحفظ في مجلد التنزيلات على هاتفك.</span>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="contact">
+      <a href="mailto:gemy1gg@gmail.com" aria-label="البريد الإلكتروني">
+        <svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="3.6" width="15" height="10.8" rx="2" fill="none" stroke="#E11D2E" stroke-width="1.5"/><path d="M2.5 5 9 10l6.5-5" fill="none" stroke="#E11D2E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>البريد</span>
+      </a>
+      <a href="https://www.facebook.com/share/1ELMJmpdsb/" aria-label="فيسبوك">
+        <svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#E11D2E" stroke-width="1.5"/><path d="M11.2 5h-1.3c-1 0-1.5.6-1.5 1.6V13" fill="none" stroke="#E11D2E" stroke-width="1.5" stroke-linecap="round"/><path d="M6.8 8.9h4" fill="none" stroke="#E11D2E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>فيسبوك</span>
+      </a>
+      <a href="https://wa.me/201029806137" aria-label="واتساب">
+        <svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9.3" cy="8.2" r="6.3" fill="none" stroke="#E11D2E" stroke-width="1.5"/><path d="M5.6 12.4 3.6 15.8l4.2-1.6" fill="none" stroke="#E11D2E" stroke-width="1.5" stroke-linecap="round"/><path d="M7.4 6.2c-.8-.5-1.4.2-1.2 1 .3 1.6 1.6 2.9 3.2 3.2.9.2 1.5-.5 1-1.2" fill="none" stroke="#E11D2E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>واتساب</span>
+      </a>
+    </div>
+    <div class="foot-note">
+      <span class="dev">المطور: Gamal Mohamed</span><br>
+      أندرويد 7.0 وأحدث · <span class="ltr">arm64</span> · التطبيق لا يتجاوز DRM أو أنظمة الحماية.
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('download');
+  var versionEl = document.getElementById('version');
+  var sizeEl = document.getElementById('size');
+  var noteEl = document.getElementById('note');
+
+  function megabytes(bytes) {
+    if (!bytes || bytes <= 0) return '';
+    return (bytes / 1048576).toFixed(1).replace('.0', '') + ' ميجا';
+  }
+
+  fetch('version.json', { cache: 'no-store' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (v) {
+      if (!v || !v.apkUrl) throw new Error('bad manifest');
+      versionEl.innerHTML = 'الإصدار <strong>' + (v.versionName || '') + '</strong>';
+      var size = megabytes(v.apkSize);
+      if (size) {
+        sizeEl.textContent = size;
+        sizeEl.hidden = false;
+      }
+      btn.href = v.apkUrl;
+      btn.removeAttribute('aria-disabled');
+    })
+    .catch(function () {
+      versionEl.textContent = 'تعذر قراءة آخر إصدار';
+      btn.setAttribute('aria-disabled', 'true');
+      noteEl.innerHTML = 'لم نتمكن من جلب رابط التحميل الآن. حدّث الصفحة، أو نزّل من ' +
+        '<a href="https://github.com/0gemy/g-downloading/releases/latest" style="color:#B0121F">صفحة الإصدارات</a>.';
+    });
+})();
+</script>
+</body>
+</html>
