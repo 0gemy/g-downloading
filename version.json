@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "1.9.5",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.5.apk",
-  "sha256": "7fc315d0b2d36ee4be9d21cbd1d5d991aecd860c5e2c8e8609b406e8b3fc622b",
+  "versionCode": 18,
+  "versionName": "1.9.6",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.6.apk",
+  "sha256": "f3f529f271f1fd5d6e14eb12d00110efaaabdfd5d8d55bc065bff58298de6fdd",
   "apkSize": 11415276,
-  "notes": "الإصدار 1.9.5: إصلاح مشكلة تعذر جلب معلومات الفيديو، وأصبحت المحركات تُنزّل مرة واحدة فقط عند أول تشغيل (حوالي 48 ميجا) وتبقى بعد التحديث، فتصبح التحديثات القادمة صغيرة (حوالي 11 ميجا) بدل 58."
+  "notes": "الإصدار 1.9.6: سطر المطور تحت اسم التطبيق، وقسم للتواصل في الإعدادات (بريد إلكتروني، فيسبوك، واتساب)."
 }
