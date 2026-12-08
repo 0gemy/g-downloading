@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/version.json", "destination": "https://raw.githubusercontent.com/0gemy/g-downloading/main/version.json" }
+  ],
+  "headers": [
+    {
+      "source": "/version.json",
+      "headers": [ { "key": "Cache-Control", "value": "public, max-age=60, s-maxage=60" } ]
+    }
+  ]
+}
