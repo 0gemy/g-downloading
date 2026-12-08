@@ -1,0 +1,4 @@
+{
+  "git": { "deploymentEnabled": { "apk": false } },
+  "ignoreCommand": "exit 0"
+}
