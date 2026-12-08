@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>G Downloading — تنزيل الفيديو والصوت</title>
-<meta name="description" content="تطبيق أندرويد عربي لتنزيل الفيديو والصوت وتحويل الملفات، يعمل بالكامل على جهازك.">
+<title>G Downloading — تنزيل فيديوهات وتحويلها على أندرويد</title>
+<meta name="description" content="تطبيق أندرويد عربي لتنزيل فيديوهات من أي رابط وتحويل الفيديوهات إلى MP3 و MP4 على جهازك، بدون حسابات ولا إعلانات.">
 <meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gdownloading.vercel.app/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="G Downloading">
-<meta property="og:title" content="G Downloading — تنزيل الفيديو والصوت">
-<meta property="og:description" content="تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.">
+<meta property="og:title" content="G Downloading — تنزيل فيديوهات وتحويلها على أندرويد">
+<meta property="og:description" content="تنزيل فيديوهات من أي رابط وتحويلها إلى MP3 و MP4 على جهازك، بدون حسابات ولا إعلانات.">
 <meta property="og:url" content="https://gdownloading.vercel.app/?v=2">
 <meta property="og:image" content="https://gdownloading.vercel.app/og.png?v=2">
 <meta property="og:image:type" content="image/png">
@@ -21,8 +22,8 @@
 <meta property="og:image:alt" content="G Downloading">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="G Downloading — تنزيل الفيديو والصوت">
-<meta name="twitter:description" content="تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.">
+<meta name="twitter:title" content="G Downloading — تنزيل فيديوهات وتحويلها على أندرويد">
+<meta name="twitter:description" content="تنزيل فيديوهات من أي رابط وتحويلها إلى MP3 و MP4 على جهازك، بدون حسابات ولا إعلانات.">
 <meta name="twitter:image" content="https://gdownloading.vercel.app/og.png?v=2">
 <style>
   :root{
@@ -63,6 +64,8 @@
     flex:0 0 64px;
   }
   .wordmark{
+    margin:0;
+    line-height:1.25;
     direction:ltr;
     unicode-bidi:isolate;
     font-size:23px;
@@ -156,6 +159,24 @@
     padding:5px 0;
   }
   .features svg{flex:0 0 16px;margin-top:5px}
+  .about{
+    margin:20px 0 0;
+    padding:16px 0 0;
+    border-top:1px solid var(--line);
+  }
+  .about h2{
+    margin:0 0 8px;
+    font-size:14.5px;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .about p{
+    margin:0 0 9px;
+    font-size:12.5px;
+    line-height:1.85;
+    color:var(--ink-soft);
+  }
+  .about p:last-child{margin-bottom:0}
   footer{
     margin:16px 4px 0;
     text-align:center;
@@ -196,12 +217,12 @@
     <div class="brand">
       <img class="appicon" src="icon-192.png" alt="أيقونة التطبيق" width="64" height="64">
       <div class="brand-text">
-        <span class="wordmark">G Downloading</span>
+        <h1 class="wordmark">G Downloading</h1>
         <div class="credit">المطور: Gamal Mohamed</div>
       </div>
     </div>
 
-    <p class="tagline">تنزيل الفيديو والصوت من أي رابط، وتحويل ملفاتك، كل ذلك على جهازك.</p>
+    <p class="tagline">تنزيل فيديوهات من أي رابط وتحويلها إلى MP3 و MP4، كل ذلك على جهازك.</p>
 
     <div class="meta">
       <span class="pill" id="version">جارٍ قراءة آخر إصدار…</span>
@@ -232,6 +253,19 @@
         <span>الملفات تُحفظ في مجلد التنزيلات على هاتفك.</span>
       </li>
     </ul>
+    <section class="about">
+      <h2>عن التطبيق</h2>
+      <p>
+        G Downloading تطبيق أندرويد عربي لتنزيل فيديوهات من يوتيوب وفيسبوك وتيك توك وإنستغرام وغيرها،
+        مع اختيار الجودة والصيغة قبل بدء التنزيل. يكمل التنزيل في الخلفية عند قفل الشاشة أو الخروج من التطبيق،
+        ويظهر شريط تقدم أسفل زر التحميل بالنسبة والحجم وحالة التنزيل.
+      </p>
+      <p>
+        ويحوّل التطبيق الفيديوهات إلى MP3 و MP4 وغيرهما على الجهاز نفسه، دون رفع ملفاتك إلى أي خادم،
+        ودون حسابات ولا إعلانات ولا اشتراكات. تُحفظ الملفات في مجلد التنزيلات على هاتفك،
+        ويعمل التطبيق على أندرويد 7.0 وأحدث لمعمارية arm64.
+      </p>
+    </section>
   </main>
 
   <footer>
@@ -313,6 +347,28 @@
   retryEl.addEventListener('click', load);
   load();
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "G Downloading",
+  "alternateName": "تنزيل فيديوهات",
+  "operatingSystem": "Android 7.0+",
+  "applicationCategory": "MultimediaApplication",
+  "url": "https://gdownloading.vercel.app/",
+  "image": "https://gdownloading.vercel.app/icon-192.png",
+  "inLanguage": "ar",
+  "description": "تطبيق أندرويد عربي لتنزيل فيديوهات من أي رابط وتحويل الفيديوهات إلى MP3 و MP4 على جهازك، بدون حسابات ولا إعلانات.",
+  "author": { "@type": "Person", "name": "Gamal Mohamed" },
+  "publisher": { "@type": "Person", "name": "Gamal Mohamed" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EGP",
+    "availability": "https://schema.org/InStock"
+  }
+}
 </script>
 </body>
 </html>
