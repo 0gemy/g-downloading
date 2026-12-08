@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "1.9.6",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.6.apk",
-  "sha256": "f3f529f271f1fd5d6e14eb12d00110efaaabdfd5d8d55bc065bff58298de6fdd",
-  "apkSize": 11415276,
-  "notes": "الإصدار 1.9.6: سطر المطور تحت اسم التطبيق، وقسم للتواصل في الإعدادات (بريد إلكتروني، فيسبوك، واتساب)."
+  "versionCode": 19,
+  "versionName": "1.9.7",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.7.apk",
+  "sha256": "d462d32a432e6fa3cdb2dd02fc3dad4d26982dab23ddd6f46a17ff48a57206ce",
+  "apkSize": 11431660,
+  "notes": "الإصدار 1.9.7: شريط تقدم أسفل زر التحميل يعرض النسبة والحجم وحالة التنزيل (تحميل، جارٍ التحويل، تم)، وعند الانتهاء يظهر اسم الملف مع زر لفتحه أو الانتقال إلى ملفاتي. لا يُضاف نفس الرابط بنفس الجودة والصيغة مرتين: إذا كان في القائمة يظهر حالته، وإذا نُزّل من قبل يسألك: تحميل تاني، فتح الملف، إلغاء."
 }
