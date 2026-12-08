@@ -98,6 +98,22 @@
     text-align:center;
   }
   .note b{color:var(--ink);font-weight:600}
+  .retry{
+    display:block;
+    width:100%;
+    margin-top:10px;
+    background:#fff;
+    color:var(--red);
+    border:1px solid var(--red-soft);
+    border-radius:13px;
+    padding:11px 16px;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .retry:hover{background:var(--red-soft)}
+  .retry[hidden]{display:none}
   .features{
     list-style:none;
     margin:20px 0 0;
@@ -171,6 +187,7 @@
     <p class="note" id="note">
       عند التثبيت، قد يطلب أندرويد السماح بالتثبيت من <b style="white-space:nowrap">مصدر غير معروف</b>. اسمح به مرة واحدة ثم أكمل.
     </p>
+    <button class="retry" id="retry" type="button" hidden>إعادة المحاولة</button>
 
     <ul class="features">
       <li>
@@ -220,34 +237,56 @@
   var versionEl = document.getElementById('version');
   var sizeEl = document.getElementById('size');
   var noteEl = document.getElementById('note');
+  var retryEl = document.getElementById('retry');
+  var noteDefault = noteEl.innerHTML;
+  var loading = false;
 
   function megabytes(bytes) {
     if (!bytes || bytes <= 0) return '';
     return (bytes / 1048576).toFixed(1).replace('.0', '') + ' ميجا';
   }
 
-  fetch('version.json', { cache: 'no-store' })
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function (v) {
-      if (!v || !v.apkUrl) throw new Error('bad manifest');
-      versionEl.innerHTML = 'الإصدار <strong>' + (v.versionName || '') + '</strong>';
-      var size = megabytes(v.apkSize);
-      if (size) {
-        sizeEl.textContent = size;
-        sizeEl.hidden = false;
-      }
-      btn.href = v.apkUrl;
-      btn.removeAttribute('aria-disabled');
-    })
-    .catch(function () {
-      versionEl.textContent = 'تعذر قراءة آخر إصدار';
-      btn.setAttribute('aria-disabled', 'true');
-      noteEl.innerHTML = 'لم نتمكن من جلب رابط التحميل الآن. حدّث الصفحة، أو نزّل من ' +
-        '<a href="https://github.com/0gemy/g-downloading/releases/latest" style="color:#B0121F">صفحة الإصدارات</a>.';
-    });
+  function fail() {
+    loading = false;
+    versionEl.textContent = 'تعذر قراءة آخر إصدار';
+    sizeEl.hidden = true;
+    sizeEl.textContent = '';
+    // No link at all: an address the page did not read from version.json could point at an
+    // old build, and sending someone there is worse than sending them nowhere.
+    btn.removeAttribute('href');
+    btn.setAttribute('aria-disabled', 'true');
+    noteEl.textContent = 'لم نتمكن من قراءة آخر إصدار الآن، فلا يوجد رابط تحميل نعرضه قبل قراءته. أعد المحاولة بعد قليل.';
+    retryEl.hidden = false;
+  }
+
+  function load() {
+    if (loading) return;
+    loading = true;
+    retryEl.hidden = true;
+    versionEl.textContent = 'جارٍ قراءة آخر إصدار…';
+    noteEl.innerHTML = noteDefault;
+    fetch('version.json', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (v) {
+        if (!v || !v.apkUrl) throw new Error('bad manifest');
+        loading = false;
+        versionEl.innerHTML = 'الإصدار <strong>' + (v.versionName || '') + '</strong>';
+        var size = megabytes(v.apkSize);
+        if (size) {
+          sizeEl.textContent = size;
+          sizeEl.hidden = false;
+        }
+        btn.href = v.apkUrl;
+        btn.removeAttribute('aria-disabled');
+      })
+      .catch(fail);
+  }
+
+  retryEl.addEventListener('click', load);
+  load();
 })();
 </script>
 </body>
