@@ -1,1 +1,8 @@
-{"versionCode": 9, "versionName": "1.8", "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.8-control.apk", "sha256": "7dcb9ea1d2008427e10cad8354d07300e91b0fb3016b6d882aa617dcb66d0e83", "apkSize": 60858224, "notes": "الإصدار 1.8 هو آخر نسخة مؤكدة التثبيت على الجهاز. نسخة 1.9 موقوفة مؤقتاً لحين حل مشكلة التثبيت."}
+{
+  "versionCode": 17,
+  "versionName": "1.9.5",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.5.apk",
+  "sha256": "7fc315d0b2d36ee4be9d21cbd1d5d991aecd860c5e2c8e8609b406e8b3fc622b",
+  "apkSize": 11415276,
+  "notes": "الإصدار 1.9.5: إصلاح مشكلة تعذر جلب معلومات الفيديو، وأصبحت المحركات تُنزّل مرة واحدة فقط عند أول تشغيل (حوالي 48 ميجا) وتبقى بعد التحديث، فتصبح التحديثات القادمة صغيرة (حوالي 11 ميجا) بدل 58."
+}
