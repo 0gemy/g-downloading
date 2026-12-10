@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "1.9.8",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.9.8.apk",
-  "sha256": "978c392dbe4f91f108b3873f6867d441085ce57c8cd0d1344c319e82da8fb800",
-  "apkSize": 11468580,
-  "notes": "الإصدار 1.9.8: شعار رأس الصفحة الرئيسية أصبح أيقونة التطبيق نفسها بدل العلامة المسطحة، بحجم مناسب بجانب اسم التطبيق. لا تغيير آخر في التطبيق."
+  "versionCode": 21,
+  "versionName": "1.10.0",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.10.0.apk",
+  "sha256": "f2b531bd4aa892a92433a3cb8dff542943399a810551f166f6fca63f3660f334",
+  "apkSize": 11423606,
+  "notes": "الإصدار 1.10.0: بُني على targetSdk 35 بدل 33، فيتوقف Play Protect عن حظر التثبيت على الأجهزة الحديثة. نفس مفتاح التوقيع، فالتحديث يُثبَّت فوق النسخة القديمة مباشرة. وتحديث التطبيق من داخله يقرأ الآن ملف الإصدار من موقع التطبيق نفسه. لا تغيير في الشكل أو الوظائف."
 }
