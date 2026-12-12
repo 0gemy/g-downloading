@@ -213,6 +213,46 @@
   }
   .foot-note .dev{color:var(--ink);font-weight:600}
   .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+  /* خطوات التركيب: رسومات توضيحية بسيطة بنفس ألوان الصفحة */
+  .gsteps{margin:14px 0 0;padding:0;list-style:none}
+  .gstep{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+  .gstep:first-child{border-top:0;padding-top:4px}
+  .gshot{
+    flex:0 0 128px;
+    background:var(--field);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:8px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .gbar{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:8.5px;font-weight:800;color:var(--ink)}
+  .grow{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:9px;
+    padding:6px 7px;font-size:8px;line-height:1.45;color:var(--ink);
+  }
+  .grow.warn{background:var(--red-soft);border-color:var(--red-soft);color:var(--red-dark);font-weight:800;justify-content:center;font-size:8.5px}
+  .grow.say{display:block;font-size:7.5px;color:var(--ink-soft);background:#fff}
+  .gtoggle{flex:0 0 22px;height:12px;border-radius:999px;background:#D6D8DE;position:relative}
+  .gtoggle::after{content:"";position:absolute;top:1.5px;right:1.5px;width:9px;height:9px;border-radius:50%;background:#fff}
+  .gtoggle.on{background:var(--red)}
+  .gtoggle.on::after{right:auto;left:1.5px}
+  .gbtn{display:block;background:var(--red);color:#fff;font-size:8.5px;font-weight:800;border-radius:8px;padding:7px 4px;text-align:center}
+  .gbtn.ghost{background:var(--field);color:var(--ink-soft);font-weight:700}
+  .gline{flex:1;margin:0;font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
+  .gline b{color:var(--ink);font-weight:700}
+  .gnum{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:19px;height:19px;border-radius:50%;background:var(--red-soft);color:var(--red);
+    font-size:11px;font-weight:800;margin-left:5px;vertical-align:-3px;
+  }
+  @media (max-width:360px){
+    .gstep{flex-direction:column}
+    .gshot{flex:1 1 auto;width:100%}
+  }
 </style>
 </head>
 <body>
@@ -258,6 +298,42 @@
       </li>
     </ul>
   </main>
+
+  <section class="card sec" id="install">
+    <h2>لو جوجل رفضت تثبيت التطبيق</h2>
+    <p>رسالة Play Protect بتظهر مع أي تطبيق بيتثبّت من برّه متجر جوجل، مش عيب في التطبيق نفسه. الخطوة الأولى بتوقف الرسالة من أصلها، والتانية والتالتة لو ظهرت وقت التثبيت.</p>
+    <ol class="gsteps">
+      <li class="gstep">
+        <div class="gshot" aria-hidden="true">
+          <div class="gbar">
+            <span>Play Protect</span>
+            <svg width="11" height="11" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.1" fill="none" stroke="#6B7280" stroke-width="1.3"/><path d="M8 1.9v1.6M8 12.5v1.6M1.9 8h1.6M12.5 8h1.6M3.7 3.7l1.1 1.1M11.2 11.2l1.1 1.1M12.3 3.7l-1.1 1.1M4.8 11.2l-1.1 1.1" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="grow"><span>فحص التطبيقات باستخدام Play Protect</span><span class="gtoggle"></span></div>
+          <div class="grow"><span>تحسين اكتشاف التطبيقات الضارة</span><span class="gtoggle"></span></div>
+        </div>
+        <p class="gline"><span class="gnum">١</span> افتح <b>بلاي ستور</b> ← صورة حسابك ← <b>Play Protect</b> ← علامة الإعدادات ← اقفل <b>«فحص التطبيقات باستخدام Play Protect»</b>.</p>
+      </li>
+      <li class="gstep">
+        <div class="gshot" aria-hidden="true">
+          <div class="grow warn">Play Protect</div>
+          <div class="grow say">التطبيق مش معروف لجوجل</div>
+          <div class="gbtn">تثبيت على أي حال</div>
+          <div class="gbtn ghost">إلغاء</div>
+        </div>
+        <p class="gline"><span class="gnum">٢</span> ولو ظهرت رسالة التحذير وقت التثبيت، دوس <b>«تثبيت على أي حال»</b>.</p>
+      </li>
+      <li class="gstep">
+        <div class="gshot" aria-hidden="true">
+          <div class="gbar"><span>تثبيت تطبيقات غير معروفة</span></div>
+          <div class="grow"><span>المتصفح</span><span class="gtoggle on"></span></div>
+          <div class="grow"><span>مدير الملفات</span><span class="gtoggle on"></span></div>
+        </div>
+        <p class="gline"><span class="gnum">٣</span> ولو طلب منك تسمح للمتصفح أو مدير الملفات إنه يثبّت، فعّل <b>«السماح من هذا المصدر»</b>.</p>
+      </li>
+    </ol>
+    <p style="margin-top:12px">أسماء الإعدادات بتختلف شوية من شركة لشركة؛ لو مش لاقي الاسم بنفس الكلمات، دوّر على أقرب اسم ليه في شاشتك.</p>
+  </section>
 
   <section class="card sec">
     <h2>عن التطبيق</h2>
