@@ -1,8 +1,8 @@
 {
-  "versionCode": 105,
+  "versionCode": 106,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "d3ed6ebfd4787b52d5238e5f79878e640fb39795029f7f1502bc2771f8299fd0",
-  "apkSize": 16096122,
-  "notes": "الإصدار 1.0.0: شاشة رئيسية جديدة، السجل، اختيار المنصات، وشريط التحميل، مع إصلاح تحميل روابط فيسبوك."
+  "sha256": "a590be5bae8117adaa20a9b44b4b7db5f5a64858e3a167eb0238d82b507ea4d3",
+  "apkSize": 16102934,
+  "notes": "الإصدار 1.0.0: شاشة رئيسية أبسط، السجل، اختيار الجودة من قائمة، وإصلاح تحميل روابط فيسبوك."
 }
