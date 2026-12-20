@@ -40,7 +40,8 @@
   button[disabled]{opacity:.55;cursor:default}
   .row{display:flex;gap:10px;align-items:center}
   .row .grow{flex:1}
-  .nums{display:flex;gap:10px;margin-bottom:12px}
+  .nums{display:flex;gap:10px;margin-bottom:8px}
+  .hint2{font-size:12px;color:var(--ink-soft);margin:0 4px 10px;text-align:start}
   .num{flex:1;background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 1px 2px rgba(17,17,20,.04)}
   .num b{display:block;font-size:26px;font-weight:800;color:var(--red);line-height:1.15}
   .num span{font-size:12.5px;color:var(--ink-soft)}
@@ -96,6 +97,7 @@
       <div class="num"><b id="kInstalls">—</b><span>التثبيتات</span></div>
       <div class="num"><b id="kDevices">—</b><span>الأجهزة</span></div>
     </div>
+    <div class="hint2">التثبيتات = 500 قبل بدء التسجيل + كل تثبيت اترصد من التطبيق.</div>
     <div class="row" style="margin-bottom:6px">
       <button id="refresh" class="ghost grow" type="button">تحديث</button>
       <button id="out" class="ghost" type="button">خروج</button>
@@ -181,7 +183,7 @@
     rows.forEach(function (r) {
       var v = valueOf(r);
       var pct = Math.round((v / max) * 100);
-      html += '<tr><td>' + esc(r.label) + '</td>'
+      html += '<tr><td><span dir="ltr">' + esc(r.label) + '</span></td>'
         + '<td class="n">' + n(v) + '<div class="bar"><i style="width:' + pct + '%"></i></div></td></tr>';
     });
     return html + '</tbody></table>';
@@ -230,7 +232,9 @@
     document.getElementById('kDownloads').textContent = n(data.downloads);
     document.getElementById('kInstalls').textContent = n(data.installs);
     document.getElementById('kDevices').textContent = n((data.devices || []).length);
-    document.getElementById('days').innerHTML = table(data.days || [], 'اليوم', 'التحميلات', function (r) { return Number(r.downloads || 0); });
+    document.getElementById('days').innerHTML = table((data.days || []).map(function (r) {
+      return { label: dayLabel(r.label), installs: r.installs, downloads: r.downloads };
+    }), 'اليوم', 'التحميلات', function (r) { return Number(r.downloads || 0); });
     document.getElementById('versions').innerHTML = table(data.versions || [], 'النسخة', 'التحميلات', function (r) { return Number(r.downloads || 0); });
     renderDevices();
   }
