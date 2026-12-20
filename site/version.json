@@ -1,8 +1,8 @@
 {
-  "versionCode": 111,
+  "versionCode": 112,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "a64f07eaf8cd43f7292d15b65c68e2f0ed571ca091c83484ace589d5aa3cc97f",
-  "apkSize": 16069110,
-  "notes": "الإصدار 1.0.0: قائمة الجودة بتتفتح، وإصلاح ملف الكوكيز اللي كان بيمنع تحميل فيسبوك."
+  "sha256": "e043a508553421c13032f8609d634577a92e18ba126231c513be1cd436e8e26e",
+  "apkSize": 16071130,
+  "notes": "الإصدار 1.0.0: تحميل روابط فيسبوك بقت تشتغل من غير حساب، وقائمة الجودة بتتفتح."
 }
