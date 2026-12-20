@@ -474,6 +474,20 @@
   load();
 })();
 
+// The download count next to the button comes from the counter the app itself reports to.
+// The number written in the HTML (500) stays as the fallback if the counter cannot be read.
+(function () {
+  var el = document.getElementById('countnum');
+  if (!el) return;
+  fetch('https://gd-stats.gemy1gg.workers.dev/stats', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (v) {
+      if (!v || typeof v.installs !== 'number' || v.installs < 0) return;
+      el.textContent = v.installs.toLocaleString('en-US');
+    })
+    .catch(function () {});
+})();
+
 </script>
 <script type="application/ld+json">
 {
