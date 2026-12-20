@@ -1,8 +1,8 @@
 {
-  "versionCode": 103,
+  "versionCode": 104,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "8873676ff975d4fb0aaa8fc8ee1a4b4697c2f3c9c047ecef22ef620918633bd6",
-  "apkSize": 16061566,
+  "sha256": "795a359027767cd8791f3e71b4607372ecc943a5c86296f119b5193f0128625c",
+  "apkSize": 16064738,
   "notes": "الإصدار 1.0.0: زرار «تحميل جزء من الفيديو» جنب زرار التحميل، وعداد تحميلات على صفحة التحميل."
 }
