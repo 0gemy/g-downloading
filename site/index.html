@@ -474,15 +474,6 @@
   load();
 })();
 
-  // Download count, from the same free Worker that the app reports to. Starts at 500.
-  (function () {
-    var num = document.getElementById('countnum');
-    if (!num) return;
-    fetch('https://gd-stats.gemy1gg.workers.dev/stats', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && typeof d.installs === 'number') num.textContent = d.installs; })
-      .catch(function () {});
-  })();
 </script>
 <script type="application/ld+json">
 {
