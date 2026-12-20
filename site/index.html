@@ -121,6 +121,10 @@
     transition:background .15s ease;
   }
   .btn:hover{background:var(--red-dark)}
+  .dlrow{display:flex;align-items:center;justify-content:center;gap:10px}
+  .count{display:inline-flex;align-items:center;gap:6px;background:var(--field);color:var(--ink-soft);border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;white-space:nowrap}
+  .count svg{width:15px;height:15px;flex:0 0 auto}
+  .privacy-link{color:var(--ink-soft);text-decoration:underline;font-weight:700}
   .btn[aria-disabled="true"]{background:var(--field);color:var(--ink-soft);cursor:default;pointer-events:none}
   .note{
     margin:12px 2px 0;
@@ -274,7 +278,13 @@
       <span class="pill" id="size" hidden></span>
     </div>
 
-    <a class="btn" id="download" href="#" aria-disabled="true">تحميل التطبيق</a>
+    <div class="dlrow">
+      <a class="btn" id="download" href="#" aria-disabled="true">تحميل التطبيق</a>
+      <span class="count" id="count" title="عدد التحميلات">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v8.5" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round"/><path d="M5.4 7.6 9 11.2l3.6-3.6" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 13.4v1.4c0 .5.4.9.9.9h9.8c.5 0 .9-.4.9-.9v-1.4" fill="none" stroke="#E11D2E" stroke-width="2" stroke-linecap="round"/></svg>
+        <b id="countnum">500</b>
+      </span>
+    </div>
     <p class="note" id="note">
       عند التثبيت، قد يطلب أندرويد السماح بالتثبيت من <b style="white-space:nowrap">مصدر غير معروف</b>. اسمح به مرة واحدة ثم أكمل.
     </p>
@@ -400,7 +410,7 @@
       </a>
     </div>
     <div class="foot-note">
-      <span class="dev">المطور: Gamal Mohamed</span><br>
+      <span class="dev">المطور: Gamal Mohamed</span> · <a class="privacy-link" href="/privacy.html">Privacy</a><br>
       أندرويد 7.0 وأحدث · <span class="ltr">arm64</span> · التطبيق لا يتجاوز DRM أو أنظمة الحماية.
     </div>
   </footer>
@@ -463,6 +473,16 @@
   retryEl.addEventListener('click', load);
   load();
 })();
+
+  // Download count, from the same free Worker that the app reports to. Starts at 500.
+  (function () {
+    var num = document.getElementById('countnum');
+    if (!num) return;
+    fetch('https://gd-stats.gemy1gg.workers.dev/stats', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && typeof d.installs === 'number') num.textContent = d.installs; })
+      .catch(function () {});
+  })();
 </script>
 <script type="application/ld+json">
 {
