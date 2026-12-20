@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>الإحصائيات · G Downloading</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+  :root{
+    --red:#E11D2E; --red-soft:#FDEDEF; --ink:#111114; --ink-soft:#6B7280;
+    --line:#ECEDF0; --field:#F5F6F8; --card:#FFFFFF; --bg:#F5F6F8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px; margin:0 auto; padding:22px 16px 48px}
+  header{display:flex; align-items:center; gap:12px; margin-bottom:18px}
+  .mark{width:46px;height:46px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .mark svg{width:24px;height:24px}
+  h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.2px}
+  .sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(17,17,20,.04)}
+  .card + .card{margin-top:12px}
+  label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+  input[type=password]{
+    width:100%;padding:14px 14px;border-radius:14px;border:1px solid var(--line);
+    background:var(--field);font-size:17px;letter-spacing:2px;color:var(--ink);outline:none;
+  }
+  input[type=password]:focus{border-color:var(--red);background:#fff}
+  button{
+    font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:14px;
+    padding:13px 18px;cursor:pointer;background:var(--red);color:#fff;
+  }
+  button.ghost{background:var(--red-soft);color:var(--red)}
+  button[disabled]{opacity:.55;cursor:default}
+  .row{display:flex;gap:10px;align-items:center}
+  .row .grow{flex:1}
+  .nums{display:flex;gap:12px;margin-bottom:12px}
+  .num{flex:1;background:var(--card);border-radius:18px;padding:16px;text-align:center;box-shadow:0 1px 2px rgba(17,17,20,.04)}
+  .num b{display:block;font-size:30px;font-weight:800;color:var(--red);line-height:1.15}
+  .num span{font-size:13px;color:var(--ink-soft)}
+  .dev{background:var(--card);border-radius:16px;padding:13px 14px;margin-top:10px;box-shadow:0 1px 2px rgba(17,17,20,.04)}
+  .dev .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .dev .model{font-weight:800;font-size:16px}
+  .dev .when{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+  .dev .meta{font-size:13px;color:var(--ink-soft);margin-top:3px}
+  .pill{display:inline-block;background:var(--red-soft);color:var(--ink);border-radius:10px;padding:4px 9px;font-size:13px;margin-top:8px}
+  .pill + .pill{margin-inline-start:6px}
+  .pill em{font-style:normal;color:var(--ink-soft)}
+  .msg{font-size:14px;margin-top:10px}
+  .msg.err{color:var(--red)}
+  .empty{color:var(--ink-soft);font-size:14px;text-align:center;padding:18px 6px}
+  footer{color:var(--ink-soft);font-size:12px;text-align:center;margin-top:22px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v10"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M5 19h14"/>
+      </svg>
+    </div>
+    <div>
+      <h1>الإحصائيات</h1>
+      <div class="sub">عدد التحميلات والأجهزة اللي بتستخدم G Downloading</div>
+    </div>
+  </header>
+
+  <section class="card" id="gate">
+    <label for="pin">الرقم السري</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••">
+    <div class="row" style="margin-top:12px">
+      <button id="go" class="grow" type="button">دخول</button>
+    </div>
+    <div class="msg err hidden" id="gateErr"></div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="nums">
+      <div class="num"><b id="downloads">—</b><span>التحميلات</span></div>
+      <div class="num"><b id="devices">—</b><span>الأجهزة</span></div>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <button id="refresh" class="ghost grow" type="button">تحديث</button>
+      <button id="out" class="ghost" type="button">خروج</button>
+    </div>
+    <div class="msg err hidden" id="panelErr"></div>
+    <div id="list"></div>
+  </section>
+
+  <footer>G Downloading · لوحة خاصة</footer>
+</div>
+
+<script>
+(function () {
+  var API = 'https://gd-stats.gemy1gg.workers.dev/admin/data';
+  var KEY = 'gd_admin_key';
+  var gate = document.getElementById('gate');
+  var panel = document.getElementById('panel');
+  var gateErr = document.getElementById('gateErr');
+  var panelErr = document.getElementById('panelErr');
+  var pinEl = document.getElementById('pin');
+  var listEl = document.getElementById('list');
+  var downloadsEl = document.getElementById('downloads');
+  var devicesEl = document.getElementById('devices');
+  var goEl = document.getElementById('go');
+  var refreshEl = document.getElementById('refresh');
+
+  function key() { try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function setKey(v) { try { if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch (e) {} }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function when(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try {
+      return d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return iso.slice(0, 16).replace('T', ' '); }
+  }
+
+  function showGate(message) {
+    panel.classList.add('hidden');
+    gate.classList.remove('hidden');
+    if (message) { gateErr.textContent = message; gateErr.classList.remove('hidden'); }
+    else { gateErr.classList.add('hidden'); }
+    pinEl.focus();
+  }
+
+  function render(data) {
+    downloadsEl.textContent = Number(data.downloads || 0).toLocaleString('en-US');
+    devicesEl.textContent = Number((data.devices || []).length).toLocaleString('en-US');
+    var devices = data.devices || [];
+    if (!devices.length) {
+      listEl.innerHTML = '<div class="card empty">لسه مفيش أجهزة مسجّلة.</div>';
+      return;
+    }
+    listEl.innerHTML = devices.map(function (d) {
+      var place = [d.city, d.country].filter(Boolean).join('، ');
+      var meta = [d.os, place].filter(Boolean).join(' · ');
+      return '<div class="dev">'
+        + '<div class="top"><div class="model">' + esc(d.model || 'جهاز') + '</div>'
+        + '<div class="when">' + esc(when(d.at)) + '</div></div>'
+        + (meta ? '<div class="meta">' + esc(meta) + '</div>' : '')
+        + '<div><span class="pill">' + esc(d.ip || '—') + '</span>'
+        + '<span class="pill"><em>v</em>' + esc(d.ver || '—') + '</span></div>'
+        + '</div>';
+    }).join('');
+  }
+
+  function load() {
+    var k = key();
+    if (!k) { showGate(''); return; }
+    panelErr.classList.add('hidden');
+    refreshEl.disabled = true;
+    fetch(API, { headers: { 'x-admin-key': k }, cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 403) { setKey(''); throw { forbidden: true }; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        refreshEl.disabled = false;
+        if (!data || !data.ok) throw new Error('bad payload');
+        gate.classList.add('hidden');
+        panel.classList.remove('hidden');
+        render(data);
+      })
+      .catch(function (e) {
+        refreshEl.disabled = false;
+        if (e && e.forbidden) { showGate('الرقم غلط.'); return; }
+        if (panel.classList.contains('hidden')) { showGate('مش قادر أوصل للسيرفر. جرّب تاني.'); return; }
+        panelErr.textContent = 'مش قادر أقرأ الأرقام دلوقتي. جرّب تحديث.';
+        panelErr.classList.remove('hidden');
+      });
+  }
+
+  function submit() {
+    var v = pinEl.value.trim();
+    if (!v) { showGate('اكتب الرقم.'); return; }
+    goEl.disabled = true;
+    setKey(v);
+    fetch(API, { headers: { 'x-admin-key': v }, cache: 'no-store' })
+      .then(function (r) {
+        goEl.disabled = false;
+        if (r.status === 403) { setKey(''); throw { forbidden: true }; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error('bad payload');
+        pinEl.value = '';
+        gate.classList.add('hidden');
+        panel.classList.remove('hidden');
+        render(data);
+      })
+      .catch(function (e) {
+        goEl.disabled = false;
+        setKey('');
+        if (e && e.forbidden) { showGate('الرقم غلط.'); return; }
+        showGate('مش قادر أوصل للسيرفر. جرّب تاني.');
+      });
+  }
+
+  goEl.addEventListener('click', submit);
+  pinEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+  refreshEl.addEventListener('click', load);
+  document.getElementById('out').addEventListener('click', function () {
+    setKey(''); pinEl.value = ''; showGate('');
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
