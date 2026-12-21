@@ -1,8 +1,8 @@
 {
-  "versionCode": 123,
+  "versionCode": 124,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "90aba1418f9f0f1774fa7afe5e28c77cfa1436b1c42308ad5ee2071b06523af8",
-  "apkSize": 16092526,
-  "notes": "الإصدار 1.0.0: تنزيل تيك توك من رابط الصفحة نفسه مع إعادة محاولة، والإشعار بيقول أي خطوة فشلت، والتحديث بيفضل ظاهر لحد ما يتثبت."
+  "sha256": "a5feae0c462df80533a8088f4a3c12d6d3ee1d31c4b828b8bf33accdc7a1142f",
+  "apkSize": 16095914,
+  "notes": "الإصدار 1.0.0: تيك توك بيتنزّل من رابط الصفحة مع إعادة تحميل لو رجعت تحقق، والجودة باسم العرض، والحجم الحقيقي، والتشغيل بيبدأ على طول."
 }
