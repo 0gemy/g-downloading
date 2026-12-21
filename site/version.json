@@ -1,8 +1,8 @@
 {
-  "versionCode": 128,
-  "versionName": "1.0.0 (128)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-128.apk",
-  "sha256": "ef54f96d285d24c476941dcd2387d6af197a27a962dfa45172cfaaf0a08a2418",
-  "apkSize": 16104870,
-  "notes": "نسخة الفحص: كل منصة بيكتب سطر واحد في اللوج (المنصة، الطريق، كود HTTP، النتيجة)، وزرار واحد بينسخ التقرير كامل مع موديل الجهاز وإصدار المحرك."
+  "versionCode": 129,
+  "versionName": "1.0.0 (129)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-129.apk",
+  "sha256": "1aad8341d6413ad4030bc0ec4093ec5afaa48cba70ead736c74b07f28efc0601",
+  "apkSize": 16105726,
+  "notes": "المحرك اتثبّت على نسخة معروفة بدل «آخر نسخة»، وفي زرار رجوع لنسخة التطبيق لو حصلت مشكلة، وقائمة عملاء يوتيوب بترتيب بديل بيتسجل في التقرير."
 }
