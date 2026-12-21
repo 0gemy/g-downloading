@@ -1,8 +1,8 @@
 {
-  "versionCode": 129,
-  "versionName": "1.0.0 (129)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-129.apk",
-  "sha256": "1aad8341d6413ad4030bc0ec4093ec5afaa48cba70ead736c74b07f28efc0601",
-  "apkSize": 16105726,
-  "notes": "المحرك اتثبّت على نسخة معروفة بدل «آخر نسخة»، وفي زرار رجوع لنسخة التطبيق لو حصلت مشكلة، وقائمة عملاء يوتيوب بترتيب بديل بيتسجل في التقرير."
+  "versionCode": 130,
+  "versionName": "1.0.0 (130)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-130.apk",
+  "sha256": "7a0369827dc5c38f86aef5f4547e16b40a82bf70d2c7c7c650b87144380af2ca",
+  "apkSize": 16102754,
+  "notes": "التطبيق بقى من غير حسابات خلاص: اتشال كود الجلسات والكوكيز، والرفض بقى برسالة واضحة لكل سبب (إنستجرام محتاج حساب، يوتيوب محتاج تأكيد سن، بوست خاص أو متشال). تاب «تصفح» شغال زي ما هو."
 }
