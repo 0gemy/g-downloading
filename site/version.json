@@ -1,8 +1,8 @@
 {
-  "versionCode": 112,
+  "versionCode": 113,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "e043a508553421c13032f8609d634577a92e18ba126231c513be1cd436e8e26e",
-  "apkSize": 16071130,
-  "notes": "الإصدار 1.0.0: تحميل روابط فيسبوك بقت تشتغل من غير حساب، وقائمة الجودة بتتفتح."
+  "sha256": "530ce23844f4726f7a3a6967e271db4ac163f0e2abde0f3f310fe30be600dccd",
+  "apkSize": 16069038,
+  "notes": "الإصدار 1.0.0: قائمة الجودات بقت من الفيديو نفسه وكل جودة معاها حجمها، ومدة الجزء بقت من الفيديو، والرابط المنسوخ بيتلصق لوحده، وقسم دعم في الإعدادات."
 }
