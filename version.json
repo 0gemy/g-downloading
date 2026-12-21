@@ -1,8 +1,8 @@
 {
-  "versionCode": 127,
-  "versionName": "1.0.0",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "fe3226cfacd4bb7192d3b5598f2bf42a50d4d42add94107ded6fa6191fb27ae0",
-  "apkSize": 16103462,
-  "notes": "المعاينة بتنزّل نسخة صغيرة من الفيديو نفسه وتشغّلها من الملف، مع شريط تقدم، واللوج بيقول مسارات الملف (فيديو/صوت)."
+  "versionCode": 128,
+  "versionName": "1.0.0 (128)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-128.apk",
+  "sha256": "ef54f96d285d24c476941dcd2387d6af197a27a962dfa45172cfaaf0a08a2418",
+  "apkSize": 16104870,
+  "notes": "نسخة الفحص: كل منصة بيكتب سطر واحد في اللوج (المنصة، الطريق، كود HTTP، النتيجة)، وزرار واحد بينسخ التقرير كامل مع موديل الجهاز وإصدار المحرك."
 }
