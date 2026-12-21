@@ -1,8 +1,8 @@
 {
-  "versionCode": 118,
+  "versionCode": 119,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.1.apk",
-  "sha256": "fdbaf2e5137ae0770813cf7b4296ec5b543af7003f5edae6145dd5efcb438406",
-  "apkSize": 16081762,
-  "notes": "الإصدار 1.0.0: تشغيل الفيديو من المعاينة، وإيقاف وإلغاء للتنزيل، والوضع الداكن افتراضي، ومسح الرابط بيمسح كل حاجة."
+  "sha256": "fd61c90d711e2e1bbb5d8b9fe9e07b06a2220a205f4391f6962dba06f8790285",
+  "apkSize": 16081398,
+  "notes": "الإصدار 1.0.0: تيك توك بقى ينزل، والتشغيل من المعاينة بيفتح ملف حقيقي، والتطبيق بيفتح نضيف من غير آخر رابط."
 }
