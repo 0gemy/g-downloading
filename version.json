@@ -1,8 +1,8 @@
 {
-  "versionCode": 131,
-  "versionName": "1.0.0 (131)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-131.apk",
-  "sha256": "6adbc44de433891d07ef090d46202916c6b08b308cc84defaa42b105224a1f9b",
-  "apkSize": 16103666,
-  "notes": "شاشة استوري واتساب بقت تقول بجملة واحدة شافت كام مسار وإيه اللي لقيته، من غير ما تطلب صلاحية أو توديك للإعدادات."
+  "versionCode": 132,
+  "versionName": "1.0.0 (132)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-132.apk",
+  "sha256": "626e5e8a8c1371d673d655331bfb926cdc4061f05944f76238704198ad0eb05f",
+  "apkSize": 16104642,
+  "notes": "السيرفر المساعد جاهز في الكود بس مقفول لحد ما يشتغل ويتأكد: الإعدادات بتقول بالكلام إن اللينك العام بس هو اللي بيتبعت، ومفيش كوكيز ولا حساب، والسيرفر مابيحفظش حاجة."
 }
