@@ -151,24 +151,43 @@ export default {
     const media = extractMedia(html, current);
     if (!media) return json({ error: 'no media found', status: page.status }, 404);
 
+    // An address on a page host (a watch page, an embed, a profile) is not media: never answer
+    // with one. The player would get HTML and die with a container error, which is what happened.
+    // Only the page hosts themselves are refused: a CDN subdomain (v16-webapp-prime.tiktok.com,
+    // video.fbcdn.net) is exactly where the media lives.
+    const mediaHost = new URL(media).hostname.toLowerCase();
+    const PAGE_HOSTS = ['youtube.com', 'youtu.be', 'instagram.com', 'facebook.com', 'tiktok.com', 'x.com', 'twitter.com'];
+    const PAGE_SUBS = ['www', 'm', 'web', 'vt', 'vm', 'mobile', 'www2'];
+    if (PAGE_HOSTS.some((h) => mediaHost === h || PAGE_SUBS.some((p) => mediaHost === p + '.' + h))) {
+      return json({ error: 'not a media host', host: mediaHost }, 404);
+    }
+
     let size = null;
     let mime = null;
     let mediaStatus = null;
     try {
-      const head = await fetch(media, {
-        method: 'HEAD',
+      // Ask for the first bytes and insist on a media type: an HTML answer is a refusal.
+      const probe = await fetch(media, {
         headers: {
           'user-agent': UA,
           referer: 'https://' + u.hostname + '/',
+          range: 'bytes=0-1023',
           ...(cookieHeader ? { cookie: cookieHeader } : {}),
         },
       });
-      mediaStatus = head.status;
-      if (head.ok) {
-        size = Number(head.headers.get('content-length')) || null;
-        mime = head.headers.get('content-type');
+      mediaStatus = probe.status;
+      const type = (probe.headers.get('content-type') || '').toLowerCase();
+      const range = probe.headers.get('content-range') || '';
+      if (probe.ok && (type.startsWith('video/') || type.startsWith('audio/') || type.startsWith('application/octet-stream'))) {
+        mime = type.split(';')[0];
+        const total = range.includes('/') ? Number(range.split('/').pop()) : Number(probe.headers.get('content-length'));
+        size = Number.isFinite(total) && total > 0 ? total : null;
+      } else {
+        return json({ error: 'not media', status: probe.status, type: type || null }, 404);
       }
-    } catch (e) {}
+    } catch (e) {
+      return json({ error: 'media probe failed' }, 502);
+    }
 
     const tiktok = u.hostname.endsWith('tiktok.com');
     const payload = JSON.stringify({
