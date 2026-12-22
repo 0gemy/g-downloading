@@ -1,8 +1,8 @@
 {
-  "versionCode": 133,
-  "versionName": "1.0.0 (133)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-133.apk",
-  "sha256": "95e6bd5060e0e825e5db40f3f84ba3aea22188d4c8881832128521b249698ee3",
-  "apkSize": 16104538,
-  "notes": "السيرفر المساعد بقى شغال ومتأكد: لما الموبايل يترفض، اللينك العام بيتبعت ويرجع منه رابط الفيديو مع جلسة مجهولة. الإعدادات بتقول ده بالكلام، ومفيش كوكيز ولا حساب بيتنقل."
+  "versionCode": 135,
+  "versionName": "1.0.0 (135)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-135.apk",
+  "sha256": "c9c7399626be6c2aa88aa4a3390ddceb4b11f2608b2f36a185b302f81c9c5667",
+  "apkSize": 16106226,
+  "notes": "التشغيل من الملف بقى شغال (الفيديو بيشتغل بصورة وصوت)، والجودة بتختار نسخة فيها صورة وصوت مش فيديو من غير صوت، والرفض بقى واضح: مفيش تشغيل لصفحة ويب ولا لستريم ناقص."
 }
