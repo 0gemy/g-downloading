@@ -1,8 +1,8 @@
 {
-  "versionCode": 132,
-  "versionName": "1.0.0 (132)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-132.apk",
-  "sha256": "626e5e8a8c1371d673d655331bfb926cdc4061f05944f76238704198ad0eb05f",
-  "apkSize": 16104642,
-  "notes": "السيرفر المساعد جاهز في الكود بس مقفول لحد ما يشتغل ويتأكد: الإعدادات بتقول بالكلام إن اللينك العام بس هو اللي بيتبعت، ومفيش كوكيز ولا حساب، والسيرفر مابيحفظش حاجة."
+  "versionCode": 133,
+  "versionName": "1.0.0 (133)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-133.apk",
+  "sha256": "95e6bd5060e0e825e5db40f3f84ba3aea22188d4c8881832128521b249698ee3",
+  "apkSize": 16104538,
+  "notes": "السيرفر المساعد بقى شغال ومتأكد: لما الموبايل يترفض، اللينك العام بيتبعت ويرجع منه رابط الفيديو مع جلسة مجهولة. الإعدادات بتقول ده بالكلام، ومفيش كوكيز ولا حساب بيتنقل."
 }

@@ -94,34 +94,102 @@ export default {
       return json({ error: 'looks session-bound' }, 400);
     }
 
-    const cache = caches.default;
-    const key = new Request('https://resolver.cache/' + encodeURIComponent(u.toString()), { method: 'GET' });
-    const hit = await cache.match(key);
-    if (hit) return hit;
+    const cacheKey = 'https://resolver.cache/' + encodeURIComponent(u.toString());
+    try {
+      const hit = await caches.default.match(new Request(cacheKey));
+      if (hit) return hit;
+    } catch (e) {}
 
-    const page = await fetch(u.toString(), {
-      headers: { 'user-agent': UA, 'accept-language': 'ar,en;q=0.8', accept: 'text/html,*/*' },
-      redirect: 'follow',
-    }).catch(() => null);
-    if (!page) return json({ error: 'fetch failed' }, 502);
+    // Follow the page ourselves so the Set-Cookie of every hop is kept: the session TikTok hands
+    // out on the redirect is what the media address needs. These cookies are the resolver's own
+    // anonymous ones; nothing from the phone is ever forwarded here.
+    const jar = new Map();
+    const takeCookies = (res) => {
+      try {
+        const list = typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : [];
+        for (const c of list) {
+          const pair = c.split(';')[0];
+          const eq = pair.indexOf('=');
+          if (eq > 0) jar.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
+        }
+      } catch (e) {}
+    };
+    const cookieHeaderOf = () => (jar.size ? Array.from(jar.entries()).map(([k, v]) => k + '=' + v).join('; ') : null);
+
+    let page = null;
+    let current = u.toString();
+    for (let hop = 0; hop < 6; hop++) {
+      const cookie = cookieHeaderOf();
+      let res;
+      try {
+        res = await fetch(current, {
+          headers: {
+            'user-agent': UA,
+            'accept-language': 'ar,en;q=0.8',
+            accept: 'text/html,*/*',
+            ...(cookie ? { cookie } : {}),
+          },
+          redirect: 'manual',
+        });
+      } catch (e) {
+        return json({ error: 'fetch failed' }, 502);
+      }
+      takeCookies(res);
+      if (res.status >= 300 && res.status < 400) {
+        const loc = res.headers.get('location');
+        if (!loc) { page = res; break; }
+        current = new URL(loc, current).toString();
+        continue;
+      }
+      page = res;
+      break;
+    }
+    if (!page) return json({ error: 'too many redirects' }, 502);
+    const cookieHeader = cookieHeaderOf();
 
     const html = (await page.text()).slice(0, 3_000_000);
-    const media = extractMedia(html, u.toString());
+    const media = extractMedia(html, current);
     if (!media) return json({ error: 'no media found', status: page.status }, 404);
 
     let size = null;
     let mime = null;
-    const head = await fetch(media, { method: 'HEAD', headers: { 'user-agent': UA } }).catch(() => null);
-    if (head && head.ok) {
-      size = Number(head.headers.get('content-length')) || null;
-      mime = head.headers.get('content-type');
-    }
+    let mediaStatus = null;
+    try {
+      const head = await fetch(media, {
+        method: 'HEAD',
+        headers: {
+          'user-agent': UA,
+          referer: 'https://' + u.hostname + '/',
+          ...(cookieHeader ? { cookie: cookieHeader } : {}),
+        },
+      });
+      mediaStatus = head.status;
+      if (head.ok) {
+        size = Number(head.headers.get('content-length')) || null;
+        mime = head.headers.get('content-type');
+      }
+    } catch (e) {}
 
-    const res = json({ mediaUrl: media, size, mime, source: u.hostname });
-    const cached = new Response(res.body, {
-      headers: { ...Object.fromEntries(res.headers), 'cache-control': 'public, max-age=300' },
+    const tiktok = u.hostname.endsWith('tiktok.com');
+    const payload = JSON.stringify({
+      mediaUrl: media,
+      size,
+      mime,
+      mediaStatus,
+      source: u.hostname,
+      cookies: tiktok ? cookieHeader : null,
+      referer: 'https://' + u.hostname + '/',
     });
-    await cache.put(key, cached.clone()).catch(() => {});
-    return res;
+    try {
+      await caches.default.put(
+        new Request(cacheKey),
+        new Response(payload, {
+          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' },
+        })
+      );
+    } catch (e) {}
+    return new Response(payload, {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    });
   },
 };
