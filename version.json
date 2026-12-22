@@ -1,8 +1,8 @@
 {
-  "versionCode": 136,
-  "versionName": "1.0.0 (136)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-136.apk",
-  "sha256": "d488c82c7905d45ba0c48d1d6e90355d5c99937bbbace1e9e562c45fb0cdd608",
-  "apkSize": 16112822,
-  "notes": "تيك توك: التحليل بيقيس الفيديو نفسه (الحجم والأبعاد والمدة وصورة مصغّرة) فالقائمة مش فاضية، وزرار التشغيل بيفتح المعاينة. والشاشة مابتفضاش لما تخرج من التطبيق وترجع."
+  "versionCode": 137,
+  "versionName": "1.0.0 (137)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-137.apk",
+  "sha256": "1de8f716e43a14fd9f9439d4e7556b709ebfb4fce14f68d7e5806c0bbddd5cd5",
+  "apkSize": 16115278,
+  "notes": "المعاينة بقت تعرض الصورة (المشغل اتوصل بالسطح صح)، والتنزيل بياخد نسخة المعاينة بدل ما ينزّل نفس الملف تاني، وقائمة الجودات نضيفة: أسماء عربية وأحجام حقيقية ومفيش صفوف مكررة أو «غير معروف»."
 }
