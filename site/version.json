@@ -1,8 +1,8 @@
 {
-  "versionCode": 135,
-  "versionName": "1.0.0 (135)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-135.apk",
-  "sha256": "c9c7399626be6c2aa88aa4a3390ddceb4b11f2608b2f36a185b302f81c9c5667",
-  "apkSize": 16106226,
-  "notes": "التشغيل من الملف بقى شغال (الفيديو بيشتغل بصورة وصوت)، والجودة بتختار نسخة فيها صورة وصوت مش فيديو من غير صوت، والرفض بقى واضح: مفيش تشغيل لصفحة ويب ولا لستريم ناقص."
+  "versionCode": 136,
+  "versionName": "1.0.0 (136)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-136.apk",
+  "sha256": "d488c82c7905d45ba0c48d1d6e90355d5c99937bbbace1e9e562c45fb0cdd608",
+  "apkSize": 16112822,
+  "notes": "تيك توك: التحليل بيقيس الفيديو نفسه (الحجم والأبعاد والمدة وصورة مصغّرة) فالقائمة مش فاضية، وزرار التشغيل بيفتح المعاينة. والشاشة مابتفضاش لما تخرج من التطبيق وترجع."
 }
