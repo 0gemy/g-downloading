@@ -1,8 +1,8 @@
 {
-  "versionCode": 137,
-  "versionName": "1.0.0 (137)",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-137.apk",
-  "sha256": "1de8f716e43a14fd9f9439d4e7556b709ebfb4fce14f68d7e5806c0bbddd5cd5",
-  "apkSize": 16115278,
-  "notes": "المعاينة بقت تعرض الصورة (المشغل اتوصل بالسطح صح)، والتنزيل بياخد نسخة المعاينة بدل ما ينزّل نفس الملف تاني، وقائمة الجودات نضيفة: أسماء عربية وأحجام حقيقية ومفيش صفوف مكررة أو «غير معروف»."
+  "versionCode": 139,
+  "versionName": "1.0.0 (139)",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.0-139.apk",
+  "sha256": "cd5dbeb5a7e8aa2c759dec2b244311cb345c4810e43ed2fcabf9e8ea9011e9bd",
+  "apkSize": 16132870,
+  "notes": "التحميل بقى زي اللي وافقت عليه: تحميل يوديك للسجل، كارت واحد بالشريط والنسبة والوقت الباقي وزرار إيقاف/إلغاء، وشيت واحدة عند الخلاص فيها افتح الفيديو وشارك وخروج، وأيقونة التطبيق ظاهرة. ورجعت جودات إنستجرام والمشغل بيقف لما تقفل الفيديو."
 }
