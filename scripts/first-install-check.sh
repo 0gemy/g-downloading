@@ -8,9 +8,9 @@
 # Checks: the APK the manifest points at (sha256 + size) and every engine asset a first run needs
 # (the bundle, pinned size and sha256). Any failure exits non-zero.
 set -e
-BUNDLE_URL="https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-engines-1.zip"
-BUNDLE_SIZE=49931061
-BUNDLE_SHA=a49a1592914779474cc3cae76f82f6eb26360294bc187e196ebe5a2f8ad47c37
+BUNDLE_URL="https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-engines-2.zip"
+BUNDLE_SIZE=43609918
+BUNDLE_SHA=f6b20f58e042afa42ad6beeed778b6051a4f6c36dde86f0be542c17e6085e32e
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
