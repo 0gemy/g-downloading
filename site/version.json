@@ -1,8 +1,8 @@
 {
-  "versionCode": 163,
-  "versionName": "1.0.3",
-  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.3-163.apk",
-  "sha256": "737a9dd56e363026768880105879caa78cedb406eff11b1eef5db5721bd8bca3",
-  "apkSize": 16364794,
-  "notes": "الإصدار 1.0.3. الجودات بقت تظهر على طول بعد ما تحط اللينك، والأحجام بتكمل لوحدها في الخلفية. وشريط التحميل بقى بيعد بالحجم اللي انت اخترته مش أكبر جودة، ولو الحجم مش معروف بيعرض اللي اتنزل بس بدل رقم غلط."
+  "versionCode": 164,
+  "versionName": "1.0.4",
+  "apkUrl": "https://raw.githubusercontent.com/0gemy/g-downloading/apk/gdownloading-1.0.4-164.apk",
+  "sha256": "7e203b8c755bf91248122bd79c9dd48903393178f358c4f8d0c9cbc4be979db7",
+  "apkSize": 16367670,
+  "notes": "الإصدار 1.0.4. حجم الملف بقى ظاهر جنب كل جودة: بيجي من بيانات الفيديو نفسه، ولو مش موجود بيتقاس من السيرفر مباشرة. ولو الحجم مش معروف بيكتب غير معروف بدل ما تفضل الخانة فاضية."
 }
